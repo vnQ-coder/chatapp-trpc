@@ -1,0 +1,23 @@
+{
+  "name": "chatapp-trpc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd packages/api && npm run dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "cd packages/api && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "install:all": "npm install && cd packages/api && npm install && cd ../../apps/web && npm install",
+    "db:generate": "cd packages/api && prisma generate",
+    "db:push": "cd packages/api && prisma db push",
+    "db:seed": "cd packages/api && prisma db seed",
+    "db:studio": "cd packages/api && prisma studio"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.0"
+  }
+}
